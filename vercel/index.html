@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>테스트 화면</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 72px 20px;
+      background: #f7f8fc;
+      font-family: Arial, "Noto Sans KR", sans-serif;
+      color: #292d3a;
+    }
+    main { width: 100%; max-width: 620px; text-align: center; }
+    h1 { margin: 0 0 42px; font-size: 32px; font-weight: 800; }
+    .counter-area {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    #number {
+      width: 190px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #e2e5ef;
+      border-radius: 16px;
+      background: #fff;
+      font-size: 23px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(30, 40, 70, .05);
+    }
+    button {
+      min-height: 58px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 16px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    button:hover { filter: brightness(.97); transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+    #increase { background: #6578ed; color: #fff; }
+    #reset { margin-top: 16px; background: #e9ebf3; color: #454b5c; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>테스트 화면입니다</h1>
+    <div class="counter-area">
+      <div id="number" aria-live="polite">0</div>
+      <button id="increase" type="button">클릭</button>
+    </div>
+    <button id="reset" type="button">초기화</button>
+  </main>
+  <script>
+    let count = 0;
+    const numberBox = document.getElementById("number");
+
+    document.getElementById("increase").addEventListener("click", () => {
+      count += 1;
+      numberBox.textContent = count;
+    });
+
+    document.getElementById("reset").addEventListener("click", () => {
+      count = 0;
+      numberBox.textContent = count;
+    });
+  </script>
+</body>
+</html>
